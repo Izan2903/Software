@@ -128,8 +128,16 @@ print("Exercici 9: Càlcul de la taxa d'error de bits")
 
 bits_transmesos = [1, 0, 1, 1, 0, 0, 1, 0]
 bits_rebuts =     [1, 0, 0, 1, 0, 1, 1, 0]
+comptador = 0
 
-for c in range()
+for c in range(len(bits_transmesos)):
+    if bits_transmesos[c] != bits_rebuts[c]:
+        comptador += 1
+
+taxa_error = comptador/len(bits_transmesos)
+
+print(f"Hi han {comptador} bits diferents")
+print(f"Taxa d'error: {taxa_error}")
 
 print("Exercici 10: Període d'un senyal")
 # Donades les freqüències següents, en hertzs:
@@ -138,3 +146,9 @@ print("Exercici 10: Període d'un senyal")
 # T = 1 / f i imprimeix cada freqüència amb el seu període en segons.
 
 frequencies = [50, 100, 500, 1000]
+
+for c in range(len(frequencies)):
+    T = 1 / frequencies[c]
+
+    print(f"Periode de {frequencies[c]}Hz: {T}")
+
