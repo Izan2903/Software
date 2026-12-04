@@ -151,4 +151,3 @@ for c in range(len(frequencies)):
     T = 1 / frequencies[c]
 
     print(f"Periode de {frequencies[c]}Hz: {T}")
-
