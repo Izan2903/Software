@@ -28,31 +28,60 @@ print("\nExercici 3: Mitjana d'una llista")
 # Crea una funció mitjana(numeros) que rebi una llista de números i en retorni la mitjana.
 # Fes servir un bucle for.
 
+def mitjana(numeros):
+    suma = 0
+    for c in numeros:
+        suma += c
+    return suma/len(numeros)
 
+print(mitjana([10, 20, 30, 40, 50, 60]))
 
 print("\nExercici 4: Suma amb *args")
 # Crea una funció sumar_tot(*args) que retorni la suma de tots els números rebuts.
 # Prova-la amb 2, 5 i 10 arguments.
 
+def sumar_tot(*args):
+    suma = 0
+    for c in args:
+        suma += c
+    return suma
 
+print(sumar_tot(1, 2))
+print(sumar_tot(1, 2, 3, 4, 5))
+print(sumar_tot(1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
 
 print("\nExercici 5: Taula de multiplicar")
 # Crea una funció taula_multiplicar(numero, limit=10) que imprimeixi la taula de multiplicar
 # del número fins al límit indicat, fent servir range().
 
+def taula_multiplicar(numero, limit=10):
+    for c in range(1, limit + 1):
+        print(f"{numero} x {c}")
 
+taula_multiplicar(5)
 
 print("\nExercici 6: Informació amb **kwargs")
 # Crea una funció mostrar_perfil(**kwargs) que imprimeixi cada parella clau: valor.
 # Crida-la amb les dades d'un estudiant (nom, edat, grau).
 
+def mostrar_perfil(**kwargs):
+    for clau, valor in kwargs.items():
+        print(f"{clau}: {valor}")
 
+mostrar_perfil(Nom="Izan", Edat=19, Grau="Enginyeria Electrònica de Telecomunicacions")
 
 print("\nExercici 7: Reconvertir exercicis anteriors")
 # Torna a l'exercici del factorial (while) i del màxim d'una llista (for)
 # i converteix-los en funcions que retornin el resultat.
 
+def factorial(num):
+    fact = 1
+    while num >= fact:
+        fact = num*fact
+        num -= 1
+    return fact
 
+print(factorial(4))
 
 print("\nExercici 8: Comptar vocals")
 # Crea una funció comptar_vocals(text) que rebi una cadena de text i retorni quantes vocals
