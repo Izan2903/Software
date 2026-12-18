@@ -76,12 +76,22 @@ print("\nExercici 7: Reconvertir exercicis anteriors")
 
 def factorial(num):
     fact = 1
-    while num >= fact:
+    while num >= 1:
         fact = num*fact
         num -= 1
     return fact
 
-print(factorial(4))
+print(f"El factorial es {factorial(4)}")
+
+def maxim_llista(llista):
+    max = llista[0]
+
+    for c in llista:
+        if c >= max:
+            max = c
+    return max
+
+print(f"El maxim de la llista es el {maxim_llista([33, 5, 20, 4, 45, 67, 23])}")
 
 print("\nExercici 8: Comptar vocals")
 # Crea una funció comptar_vocals(text) que rebi una cadena de text i retorni quantes vocals
