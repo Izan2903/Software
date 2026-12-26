@@ -97,15 +97,57 @@ print("\nExercici 8: Comptar vocals")
 # Crea una funció comptar_vocals(text) que rebi una cadena de text i retorni quantes vocals
 # (a, e, i, o, u) conté. Ha de funcionar tant amb majúscules com amb minúscules.
 
+def comptar_vocals(text):
 
+    vocals = "aàáeèéiìíoóòuúùAÁÀEÉÈIÍÌOÓÒUÚÙ"
+
+    comptador = 0
+
+    for c in text:
+        if c in vocals:
+            comptador += 1
+
+    print(f"Hi han al text {comptador} vocals")
+
+comptar_vocals("We love you so much")
 
 print("\nExercici 9: Retorn múltiple (mínim i màxim)")
 # Crea una funció minim_i_maxim(numeros) que rebi una llista de números i retorni tant el valor
 # mínim com el valor màxim alhora. Desempaqueta el resultat en dues variables.
 
+def minim_i_maxim(numeros):
+    max = numeros[0]
+    min = numeros[0]
 
+    for c in numeros:
+        if c >= max:
+            max = c
+
+        elif c <= min:
+            min = c
+
+    return min, max
+
+min, max = minim_i_maxim([56, 45, 60, 67, 39, 40, 33])
+
+print(f"El número mínim de la llista es el {min} y el màxim es el {max}")
 
 print("\nExercici 10: Palíndrom")
 # Crea una funció es_palindrom(text) que retorni True si una paraula es llegeix igual d'esquerra a dreta
 # que de dreta a esquerra (ignorant majúscules i minúscules), i False en cas contrari.
 
+def es_palindrom(text):
+
+    texto = text.lower()
+    inversa = ""
+
+    for c in texto:
+        inversa = c + inversa
+
+    if inversa == texto:
+        return True
+    else:
+        return False
+
+print(es_palindrom("Elsa"))
+print(es_palindrom("Ana"))
