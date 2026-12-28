@@ -15,3 +15,13 @@ print("Número de vegades que apareix el número 3:", tupla.count(3))
 
 print("\n3️⃣ Crea una funció que rebi una tupla amb números i retorni una tupla nova amb els números ordenats de menor a major.")
 
+def ordenar_tupla(tupla):
+    llista = list(tupla)
+    llista.sort()
+    tupla = tuple(llista)
+
+    return tupla
+
+tupla = (9, 2, 6, 7, 3, 9, 0 , 1, 3, 2, 8)
+
+print(ordenar_tupla(tupla))
