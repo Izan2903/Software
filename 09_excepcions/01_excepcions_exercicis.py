@@ -50,7 +50,32 @@ def mostrar_fitxer(ruta):
 
 # Exercici 4 - Repte opcional. Filtrar lectures de temperatura
 
+def validar_temperatura(text):
 
+    temperatura = float(text)
+
+    if not math.isfinite(temperatura):
+        raise ValueError("La temperatura ha de ser finita.")
+    
+    if temperatura < -40 or temperatura > 85:
+        raise ValueError("Temperatura fora del rang.")
+    
+    return temperatura
+
+def filtrar_temperatures(textos):
+
+    acceptades = []
+    rebutjades = 0
+
+    for c in textos:
+        try:
+            text = validar_temperatura(c)
+        except ValueError:
+            rebutjades += 1
+
+        else:
+            acceptades.append(text)
+    return acceptades, rebutjades
 
 def main():
     print("\nExercici 1 - Bàsic. Conversió segura de tensions")
@@ -114,7 +139,9 @@ def main():
     textos = ["-40", "21.5", "85", "86", "avaria", "nan"]
     # TODO: captura ValueError per cada lectura i continua amb les següents.
 
-    
+    print(filtrar_temperatures(["-40", "21.5", "85", "86", "avaria", "nan"]))
+    print(filtrar_temperatures([]))
+    print(filtrar_temperatures(['nan', 'inf']))
 
 if __name__ == "__main__":
     main()
