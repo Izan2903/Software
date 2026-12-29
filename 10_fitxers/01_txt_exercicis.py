@@ -4,6 +4,10 @@
 # Fes les proves dins de TemporaryDirectory per conservar les dades existents.
 ###
 
+
+gh
+
+
 # Exercici 1 - Bàsic - Desar un missatge
 # Implementa desar_missatge(ruta, missatge) i llegir_missatge(ruta).
 # Escriu tot el missatge amb mode w i recupera'l amb read().
