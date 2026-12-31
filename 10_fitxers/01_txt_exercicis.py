@@ -5,8 +5,6 @@
 ###
 
 
-gh
-
 
 # Exercici 1 - Bàsic - Desar un missatge
 # Implementa desar_missatge(ruta, missatge) i llegir_missatge(ruta).
