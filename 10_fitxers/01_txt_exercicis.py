@@ -117,7 +117,8 @@ def main():
         # Cas límit, totes les línies invàlides o buides han de retornar [].
         contingut_amb_error = "20.0\nerror\n\n22.0\n"
 
-
+        desar_missatge(ruta, contingut_amb_error)
+        
 
         print("\nExercici 4 - Repte opcional - Registre acumulatiu")
         # Implementa afegir_esdeveniment(ruta, missatge) amb mode a.
