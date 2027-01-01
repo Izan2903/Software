@@ -1,5 +1,5 @@
 ###
-# EXERCICIS (excepcions)
+print("EXERCICIS (excepcions)")
 # Tots els textos d'entrada es proporcionen per evitar entrada interactiva.
 ###
 
