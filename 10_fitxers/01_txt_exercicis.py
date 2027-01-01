@@ -57,7 +57,10 @@ def llegir_valides(ruta):
 
 # Exercici 4 - Repte opcional - Registre acumulatiu
 
+def afegir_esdeveniment(ruta, missatge):
 
+    with open(ruta, "a", encoding="utf=8") as fitxer:
+        fitxer.write(missatge + "\n")
 
 # Exercici 5 - Intermedi - Filtrar temperatures
 
@@ -128,7 +131,14 @@ def main():
         # Repetir "Inici" ha d'afegir una tercera línia, conservant les dues anteriors.
         esdeveniments = ["Inici", "Aturada"]
 
+        ruta2 = Path(carpeta) / "esdeveniments.txt"
 
+        afegir_esdeveniment(ruta2, "Inici")
+        afegir_esdeveniment(ruta2, "Aturada")
+        print(repr(llegir_missatge(ruta2)))
+
+        afegir_esdeveniment(ruta2, "Inici")
+        print(repr(llegir_missatge(ruta2)))
 
         print("\nExercici 5 - Intermedi - Filtrar temperatures")
         # Implementa filtrar_temperatures(ruta_origen, ruta_desti, llindar).
