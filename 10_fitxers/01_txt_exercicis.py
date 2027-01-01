@@ -43,16 +43,12 @@ def llegir_valides(ruta):
     missatges = []
 
     with open(ruta, "r", encoding="utf-8") as fitxer:
-
         for c in fitxer:
-
             text = c.strip()
 
             if text != "":
-
                 try:
-
-                    missatges.append(text)
+                    missatges.append(float(text))
 
                 except ValueError:
                     continue
@@ -118,8 +114,11 @@ def main():
         contingut_amb_error = "20.0\nerror\n\n22.0\n"
 
         desar_missatge(ruta, contingut_amb_error)
-        
+        print(llegir_valides(ruta))
 
+        desar_missatge(ruta, "\nerror\n\n\nerror\n")
+        print(llegir_valides(ruta))
+        
         print("\nExercici 4 - Repte opcional - Registre acumulatiu")
         # Implementa afegir_esdeveniment(ruta, missatge) amb mode a.
         # Cada crida afegeix el missatge i un salt de línia.
