@@ -80,7 +80,38 @@ def filtrar_temperatures(ruta_origen, ruta_desti, llindar):
 
 # Exercici 6 - Intermedi - Crear un resum d'un fitxer
 
+def crear_resum(ruta_origen, ruta_resum):
 
+    num = comptar_lectures(ruta_origen)
+
+    lectures = llegir_valides(ruta_origen)
+
+    with open(ruta_resum, "w", encoding="utf-8") as fitxer:
+
+        fitxer.write(f"Nombre de lectures: {num}\n")
+
+        if lectures:
+
+            max = lectures[0]
+            min = lectures[0]
+            suma = 0
+    
+            for c in lectures:
+                if c >= max:
+                    max = c
+                if c <= min:
+                    min = c
+    
+                suma += c
+    
+            mitjana = suma / num
+
+            fitxer.write(f"Mínima: {min} °C\n")
+            fitxer.write(f"Màxima: {max} °C\n")
+            fitxer.write(f"Mitjana: {mitjana:.1f} °C\n")
+            return
+
+        fitxer.write("No hi ha dades per resumir.\n")
 
 def main():
 
@@ -183,7 +214,20 @@ def main():
         # El fitxer buit ha de produir només:
         # "Nombre de lectures: 0\nNo hi ha dades per resumir.\n"
 
-        
+        ruta_origen = Path(carpeta) / "origen.txt"
+        desar_missatge(ruta_origen, "18.5\n25.7\n27.3\n20.5\n")
+        ruta_desti = Path(carpeta) / "desti.txt"
+
+        crear_resum(ruta_origen, ruta_desti)
+        print(llegir_missatge(ruta_desti))
+        print(repr(llegir_missatge(ruta_desti)))
+
+        desar_missatge(ruta_origen, "")
+
+        crear_resum(ruta_origen, ruta_desti)
+        print(llegir_missatge(ruta_desti))
+        print(repr(llegir_missatge(ruta_desti)))
+
 
 if __name__ == "__main__":
     main()
