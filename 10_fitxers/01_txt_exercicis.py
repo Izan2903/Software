@@ -64,7 +64,19 @@ def afegir_esdeveniment(ruta, missatge):
 
 # Exercici 5 - Intermedi - Filtrar temperatures
 
+def filtrar_temperatures(ruta_origen, ruta_desti, llindar):
 
+    temperatures_bones = []
+
+    temperatura = llegir_valides(ruta_origen)
+
+    for c in temperatura:
+        if c >= llindar:
+            temperatures_bones.append(c)
+
+    with open(ruta_desti, "w", encoding="utf-8") as fitxer:
+        for c in temperatures_bones:
+            fitxer.write(f"{c}\n")
 
 # Exercici 6 - Intermedi - Crear un resum d'un fitxer
 
@@ -150,7 +162,18 @@ def main():
         temperatures_per_filtrar = "18.5\n25.7\n27.3\n20.5\n"
         llindar_temperatures = 25.0
 
+        temperatures_origen = Path(carpeta) / "temperatures_origen.txt"
+        desar_missatge(temperatures_origen, temperatures_per_filtrar)
+        temperatures_desti = Path(carpeta) / "temperatures_desti.txt"
 
+        filtrar_temperatures(temperatures_origen, temperatures_desti, llindar_temperatures)
+        print(llegir_missatge(temperatures_desti))
+        print(llegir_valides(temperatures_desti))
+
+        desar_missatge(temperatures_origen, "24.9\n15.2\n6.7\n3.3\n17.5\n")
+        filtrar_temperatures(temperatures_origen, temperatures_desti, llindar_temperatures)
+        print(llegir_missatge(temperatures_desti))
+        print(llegir_valides(temperatures_desti))
 
         print("\nExercici 6 - Intermedi - Crear un resum d'un fitxer")
         # Implementa crear_resum(ruta_origen, ruta_resum).
@@ -160,7 +183,7 @@ def main():
         # El fitxer buit ha de produir només:
         # "Nombre de lectures: 0\nNo hi ha dades per resumir.\n"
 
-
+        
 
 if __name__ == "__main__":
     main()
